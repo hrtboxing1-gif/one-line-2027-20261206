@@ -26,6 +26,10 @@ def load_entry() -> str:
     missing = [token for token in MUST_CONTAIN if token not in line]
     if missing:
         sys.exit(f"entry is missing required token(s): {', '.join(missing)}")
+    # The bounty wants one sentence, not a paragraph: refuse a line that
+    # smuggles a line break inside it.
+    if "\n" in line or "\r" in line:
+        sys.exit("entry must be a single line, no embedded line breaks")
     return line
 
 
